@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>AERIS – Air Ambulance Model</title>
+<meta name="claude:search" content="AERIS science exhibition website with an interactive 3D model of a four-fan air ambulance. Visitors rotate it, look inside, view edges and measurements, and read about parts, building and common questions.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#f1f5fb;--c:#fff;--t:#0f172a;--l:#d5deea}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1220;--c:#131d31;--t:#e8eefb;--l:#2a3956;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:16px}h1{font-size:2.4rem;margin:8px 0 0;font-style:italic}
+#v{position:relative;height:420px;background:var(--c);border:1px solid var(--l);border-radius:16px;overflow:hidden}canvas{display:block;touch-action:none}
+.d{position:absolute;transform:translate(-50%,-50%);background:#f97316;color:#000;font:700 12px system-ui;padding:2px 6px;border-radius:6px;pointer-events:none;white-space:nowrap}
+.b{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}button{font:inherit;font-size:14px;padding:9px 13px;border-radius:20px;border:1px solid var(--l);background:var(--c);color:var(--t)}button.on{background:#2563eb;color:#fff}
+.card,details{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:12px 14px;margin:8px 0}summary{font-weight:700}
+html{scroll-behavior:smooth;scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;gap:18px;overflow-x:auto;white-space:nowrap;padding:14px 16px;background:#0b1d3a}
+nav a{color:#fff;text-decoration:none;font-weight:600}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0b1d3a;z-index:10}
+header{background:linear-gradient(135deg,#0b1d3a,#1d4ed8);color:#fff;text-align:center;padding:48px 16px}
+header h1{font-size:4rem;line-height:1;letter-spacing:.08em;margin:0}header p{margin:12px auto;max-width:520px}
+.s{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;max-width:700px;margin:24px auto 0}.s div{background:#ffffff1f;border:1px solid #ffffff40;border-radius:14px;padding:12px}.s b{display:block;font-size:1.5rem}
+h2{margin-top:40px;border-bottom:3px solid #2563eb;padding-bottom:6px}footer{text-align:center;padding:24px;opacity:.7}
+.w{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--l);padding:7px;text-align:left}
+</style></head><body><nav><a href="#model">3D Model</a><a href="#sizes">Sizes</a><a href="#work">How it works</a><a href="#build">Components</a><a href="#plan">Plan</a><a href="#ask">Questions</a></nav>
+<header><h1>AERIS</h1><p>A four-fan air ambulance concept, designed to carry a medic to the patient when roads cannot.</p><p><b>Explore · Rescue · Protect</b></p>
+<div class="s"><div><b>4</b>drone-style fans</div><div><b>30 cm</b>model body length</div><div><b>5</b>team members</div><div><b>10</b>day build</div></div></header>
+<main>
+<h2 id="model">Explore the 3D model</h2>
+<div id="v"></div>
+<div class="b" id="modes"></div><div class="b" id="views"></div><div class="b" id="acts"></div>
+<div class="card" id="info" aria-live="polite">Drag to rotate, pinch or scroll to zoom, tap a part (or a name below) to learn about it.</div>
+<div class="b" id="parts"></div>
+<h2 id="sizes">Model sizes (planned)</h2><div class="w"><table id="sz"></table></div>
+<h2 id="work">How it works</h2><div class="card"><b>Real idea:</b> AERIS flies to the patient, lands or hovers, lifts them in through the floor hatch or rear, and the medic gives first aid on the way to hospital. Tilting the craft, by changing fan speeds, moves it forward, back and sideways.<br><br><b>Our model:</b> it does not fly. Switches spin the fans, light the LEDs and run the winch.</div>
+<h2 id="build">Electronics and materials</h2><div class="w"><table id="bom"></table></div>
+<h2 id="plan">10-day plan, 5 members</h2><div class="card">Days 1–2 design and buying · 3–5 body and interior · 6–7 fans, lights, winch · 8 paint and poster · 9 testing · 10 practice.<br>Roles: body, interior, electronics, winch and ladder, poster and presentation.</div>
+<h2 id="ask">Questions</h2><div id="faq"></div>
+</main><footer>AERIS · Science exhibition concept · Display model, not a flying aircraft</footer>
+<script>
+const $=i=>document.getElementById(i),V=$('v');
+const rows=(el,a)=>$(el).innerHTML=a.map(r=>'<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td></tr>').join('');
+rows('sz',[['Body (L × W × H)','30 × 15 × 10 cm'],['Total with fans','about 42 × 30 × 15 cm'],['Propellers','6 cm diameter, 4'],['Floor hatch','5 × 5 cm'],['Stretcher','10 × 4 cm'],['Landing skids','2 cm high']]);
+rows('bom',[['Fan motors','4 small DC motors, 3–6 V, wired in parallel'],['Winch motor','1 geared DC motor, about 30 RPM'],['Power','2 holders of 4×AA; USB power bank for LEDs'],['Switches','2 on/off, 1 DPDT centre-off (up/stop/down)'],['Lights','5 V blue LED strip'],['Body','Foam board or thermocol, clear plastic sheet'],['Other','PVC pipe, propellers, wire, thread, reel, glue, tape, paint']]);
+$('faq').innerHTML=[['What does AERIS do?','It is a concept for carrying a medic to a patient and bringing the patient to hospital by air, especially where roads are blocked or flooded.'],['Why not a helicopter?','Today a helicopter is better: proven, longer range, more space. AERIS aims to support it on short trips with a smaller, quieter and possibly cheaper craft. These are goals, not proven results.'],['Can it treat every patient in the air?','No. It is for first aid and keeping a patient stable. Surgery and scans need a hospital.'],['What if a fan fails?','With only four fans this is a serious risk. A real craft would need backup motors (for example two per corner) and a parachute.'],['Does this model fly?','No. It is a display model that shows the design and working idea.'],['What limits a real one?','Battery weight, range, bad weather, obstacles, cost and flight permission.']].map(q=>'<details><summary>'+q[0]+'</summary>'+q[1]+'</details>').join('');
+const INFO={'Seats':'Blue ambulance-style seats with harnesses for the medic and a helper.','Rear ramp':'Lets the stretcher roll in from the back.','Body':'Streamlined shell, about 30 × 15 × 10 cm, made of foam board and curved card. Holds the cabin.','Canopy and windows':'Clear plastic sheet so visitors can see the patient cabin.','Fans':'Four 6 cm propellers on DC motors. They show how a real craft would lift and steer.','Arms':'PVC pipe arms holding each motor clear of the body.','Stretcher and patient':'Keeps the patient lying flat and secured.','Medic':'Gives first aid and watches the patient during the trip.','Monitor':'Shows heart rate and vital signs (a printed or LED screen on the model).','Oxygen':'Cylinders for breathing support (dummy on the model).','Medicine cabinet':'First-aid kit, IV fluids and defibrillator storage.','Winch and ladder':'Lowers through the floor hatch. A geared motor raises and lowers the rescue stretcher; the ladder is for people able to climb.','Landing skids':'Support the craft on the ground and protect the hatch.','Battery':'Under the floor to keep weight low.'};
+function show(n){$('info').innerHTML='<b>'+n+'</b><br>'+INFO[n]}
+function btn(el,t,f){const b=document.createElement('button');b.textContent=t;b.onclick=()=>f(b);$(el).appendChild(b);return b}
+Object.keys(INFO).forEach(n=>btn('parts',n,()=>{show(n);sel=n}));
+const F=[];
+function face(n,pts,col,o={}){F.push({n,pts,col,o})}
+function box(n,w,h,d,x,y,z,col,o){const p=i=>[x+(i&1?w:-w)/2,y+(i&2?h:-h)/2,z+(i&4?d:-d)/2];[[0,1,3,2],[4,5,7,6],[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5]].forEach(f=>face(n,f.map(p),col,o))}
+// body
+for(let x=-20;x<=19;x+=7.8)for(const z of[-8.3,0,8.3])if(!(Math.abs(x+4.4)<1&&!z))box('Body',7.8,.6,8.3,x,0,z,'#3b5f8a');
+const prof=[[-24,0],[-24,12],[-20,16],[2,17],[11,15],[19,10],[25,6],[27,3],[24,0]];
+for(const z of[-12.5,12.5]){const o={shell:1,cut:z>0};face('Body',prof.map(p=>[p[0],p[1],z]),'#f1f5f9',o);
+[[-19,-9],[-6,4]].forEach(a=>face('Canopy and windows',[[a[0],7,z*1.02],[a[1],7,z*1.02],[a[1],13,z*1.02],[a[0],13,z*1.02]],'#1e3a5f',o));
+face('Body',[[-23,4,z*1.03],[15,4,z*1.03],[15,5.5,z*1.03],[-23,5.5,z*1.03]],'#dc2626',o)}
+for(let k=1;k<7;k++){const a=prof[k],b=prof[k+1],g=k==4||k==5;face(g?'Canopy and windows':'Body',[[a[0],a[1],-12.5],[b[0],b[1],-12.5],[b[0],b[1],12.5],[a[0],a[1],12.5]],g?'#2c5282':'#e2e8f0',{shell:1,cut:1})}
+box('Rear ramp',8,.6,20,-28,-1,0,'#94a3b8');
+// fans
+const hubs=[];
+for(const i of[-1,1])for(const j of[-1,1]){const x=i*31,z=j*20;box('Arms',1,1,8,i*17,15,j*16,'#1e293b');box('Arms',14,1,1,i*24,16,j*20,'#1e293b');
+box('Fans',2,4,2,x,18,z,'#1e293b');const c=(k,r,y)=>[x+r*Math.cos(k*Math.PI/8),y,z+r*Math.sin(k*Math.PI/8)];
+for(let k=0;k<16;k++)face('Fans',[c(k,6,19),c(k+1,6,19),c(k+1,6,21.5),c(k,6,21.5)],'#38bdf8');hubs.push([x,z,i*j])}
+// interior
+box('Stretcher and patient',16,1.2,6,-9,3,-4,'#334155');box('Stretcher and patient',10,1.8,3.6,-8,4.6,-4,'#f97316');box('Stretcher and patient',2.6,2.6,2.6,-15,5,-4,'#d6a077');
+for(const x of[-15,-4])box('Stretcher and patient',.6,2.4,.6,x,1.5,-4,'#94a3b8');
+for(const [x,z] of[[-17,7],[8,6],[14,-4]]){box('Seats',4,1.4,4.5,x,3,z,'#1d4ed8');box('Seats',1.2,6,4.5,x+2.4,6.5,z,'#0f172a')}
+box('Medic',3,6,3,-8,6,4,'#16a34a');box('Medic',3,3,3,-8,10.5,4,'#d6a077');box('Medic',4,3,4,-8,1.8,4,'#1e293b');
+for(let x=-17;x<=1;x+=6)box('Medicine cabinet',5.6,3,3,x,14,-10.6,'#cbd5e1');
+box('Monitor',7,4.5,.8,-1,9,-11.6,'#020617');box('Monitor',5,.5,.3,-1,9,-11,'#4ade80');
+for(const x of[7,10])box('Oxygen',2.2,9,2.2,x,5,-10,'#16a34a');
+box('Battery',12,2,8,13,-1.6,0,'#eab308');box('Winch and ladder',6,2,2,0,2,-6,'#1e293b');
+for(const z of[-9,9]){box('Landing skids',36,.8,.8,0,-3.5,z,'#1e293b');for(const x of[-14,14])box('Landing skids',.8,3,.8,x,-2,z,'#1e293b')}
+// view
+const cv=document.createElement('canvas');cv.style.cssText='width:100%;height:100%;touch-action:none';V.appendChild(cv);const g=cv.getContext('2d');
+let yaw=.6,pit=.4,zoom=1,mode='Full model',colour=true,sel=null,dims=false,spin=true,down=false,a=0,drop=2,drawn=[];
+function pr(p,W,H){const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit);const x=p[0]*cy-p[2]*sy,z=p[0]*sy+p[2]*cy,y=p[1]-6,Y=y*cp-z*sp,Z=y*sp+z*cp;const k=Math.min(W/82,H/62)*zoom*200/(200-Z);return[W/2+x*k,H/2-Y*k,Z]}
+function path(q){g.beginPath();q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath()}
+function draw(){const W=V.clientWidth,H=V.clientHeight,R=window.devicePixelRatio||1;if(cv.width!=W*R){cv.width=W*R;cv.height=H*R}g.setTransform(R,0,0,R,0,0);g.clearRect(0,0,W,H);
+const extra=[];for(const [x,z,d] of hubs){const c=Math.cos(a*d)*5,s=Math.sin(a*d)*5;extra.push({n:'Fans',col:'#0f172a',o:{},pts:[[x+c,20.3,z+s],[x-s*.15,20.3,z+c*.15],[x-c,20.3,z-s],[x+s*.15,20.3,z-c*.15]]})}
+if(drop>3){for(const x of[-2.5,2.5])extra.push({n:'Winch and ladder',col:'#92400e',o:{},pts:[[x,0,0],[x+.5,0,0],[x+.5,-drop,0],[x,-drop,0]]});for(let y=3;y<drop;y+=3)extra.push({n:'Winch and ladder',col:'#92400e',o:{},pts:[[-2.5,-y,0],[2.5,-y,0],[2.5,-y-.5,0],[-2.5,-y-.5,0]]})}
+const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit);
+// layering: far shell, then interior, then near shell, so walls never sort through the cabin
+const key=(f,z)=>{if(f.o.shell){let nx=0,ny=0,nz=Math.sign(f.pts[0][2]);if(f.pts[0][2]!==f.pts[1][2]||f.pts[0][2]!==f.pts[2][2]){const p=f.pts[0],q=f.pts[1];nx=p[1]-q[1];ny=q[0]-p[0];nz=0}
+const near=ny*sp+(nx*sy+nz*cy)*cp>0,decal=f.n=='Canopy and windows'&&nz||f.col=='#dc2626';return(near?1000+(decal?100:0):-1000-(f.col=='#dc2626'?-1:decal?-100:0))+z*.01}
+if(f.n=='Fans'||f.n=='Arms')return(z>0?2000:-2000)+z;
+if(f.col=='#3b5f8a'||f.n=='Rear ramp')return(pit<0?600:-600)+z*.01;
+if(f.n=='Landing skids'||f.n=='Battery'||(f.n=='Winch and ladder'&&f.col=='#92400e'))return(pit<0?3000:-3000)+z;return z};
+drawn=F.concat(extra).filter(f=>!(mode=='Show interior'&&f.o.cut)).map(f=>{const q=f.pts.map(p=>pr(p,W,H));return{f,q,z:key(f,q.reduce((s,p)=>s+p[2],0)/q.length)}}).sort((m,n)=>m.z-n.z);
+for(const {f,q} of drawn){const dim=sel&&f.n!=sel,see=mode=='X-ray'&&f.o.shell;path(q);
+if(mode!='Border lines'){g.globalAlpha=dim?.07:see?.12:f.n=='Canopy and windows'?.55:1;g.fillStyle=colour?f.col:'#cbd5e1';g.fill()}
+g.globalAlpha=dim?.08:1;g.strokeStyle=mode=='Border lines'?'#2563eb':'rgba(15,23,42,.45)';g.lineWidth=1;g.stroke()}
+g.globalAlpha=1;if(dims)[['30 cm',[-24,-5,14],[27,-5,14]],['15 cm',[29,0,-12.5],[29,0,12.5]],['10 cm',[-26,0,13],[-26,17,13]],['42 cm span',[-37,25,-20],[37,25,-20]]].forEach(d=>{const p=pr(d[1],W,H),q=pr(d[2],W,H);path([p,q]);g.strokeStyle='#f97316';g.lineWidth=2;g.stroke();g.font='bold 13px sans-serif';g.fillStyle='#f97316';g.fillText(d[0],(p[0]+q[0])/2,(p[1]+q[1])/2-5)})}
+function loop(){if(spin)a+=.25;drop+=((down?20:2)-drop)*.08;draw();requestAnimationFrame(loop)}
+const P=new Map();let moved=0,gap=0;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);P.set(e.pointerId,e);moved=0;gap=0};
+cv.onpointermove=e=>{const o=P.get(e.pointerId);if(!o)return;const dx=e.clientX-o.clientX,dy=e.clientY-o.clientY;moved+=Math.abs(dx)+Math.abs(dy);P.set(e.pointerId,e);
+if(P.size>1){const[m,n]=[...P.values()],d=Math.hypot(m.clientX-n.clientX,m.clientY-n.clientY);if(gap)zoom=Math.min(3,Math.max(.4,zoom*d/gap));gap=d}else{yaw+=dx*.008;pit=Math.max(-1.55,Math.min(1.55,pit+dy*.008))}};
+cv.onpointercancel=e=>P.delete(e.pointerId);
+cv.onpointerup=e=>{P.delete(e.pointerId);if(moved>8)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(let i=drawn.length-1;i>=0;i--){const d=drawn[i];if(mode=='X-ray'&&d.f.o.shell)continue;path(d.q);const R=window.devicePixelRatio||1;if(g.isPointInPath(x*R,y*R)){show(d.f.n);break}}};
+['Full model','Show interior','X-ray','Border lines'].forEach(m=>btn('modes',m,()=>mode=m));
+[['3D',.6,.4],['Front',Math.PI/2,0],['Side',0,0],['Top',0,1.55],['Bottom',0,-1.55]].forEach(v=>btn('views',v[0],()=>{yaw=v[1];pit=v[2]}));
+[['Colour on/off',()=>colour=!colour],['Measurements',()=>dims=!dims],['Fans on/off',()=>spin=!spin],['Lower / raise ladder',()=>down=!down],['Zoom +',()=>zoom=Math.min(3,zoom*1.25)],['Zoom −',()=>zoom=Math.max(.4,zoom/1.25)],['Show all parts',()=>sel=null]].forEach(b=>btn('acts',b[0],b[1]));
+loop();
+</script></body></html>
