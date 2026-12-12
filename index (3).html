@@ -1,0 +1,119 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>AERIS – Air Ambulance Model</title>
+<meta name="claude:search" content="AERIS science exhibition website with an interactive 3D model of a four-fan air ambulance. Visitors rotate it, look inside, view edges and measurements, and read about parts, building and common questions.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#f1f5fb;--c:#fff;--t:#0f172a;--l:#d5deea}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1220;--c:#131d31;--t:#e8eefb;--l:#2a3956;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:16px}h1{font-size:2.4rem;margin:8px 0 0;font-style:italic}
+#v{position:relative;height:420px;background:var(--c);border:1px solid var(--l);border-radius:16px;overflow:hidden}canvas{display:block;touch-action:none}
+.d{position:absolute;transform:translate(-50%,-50%);background:#f97316;color:#000;font:700 12px system-ui;padding:2px 6px;border-radius:6px;pointer-events:none;white-space:nowrap}
+.b{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}button{font:inherit;font-size:14px;padding:9px 13px;border-radius:20px;border:1px solid var(--l);background:var(--c);color:var(--t)}button.on{background:#2563eb;color:#fff}
+.card,details{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:12px 14px;margin:8px 0}summary{font-weight:700}
+html{scroll-behavior:smooth;scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;gap:18px;overflow-x:auto;white-space:nowrap;padding:14px 16px;background:#0b1d3a}
+nav a{color:#fff;text-decoration:none;font-weight:600}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0b1d3a;z-index:10}
+header{background:linear-gradient(135deg,#0b1d3a,#1d4ed8);color:#fff;text-align:center;padding:48px 16px}
+header h1{font-size:4rem;line-height:1;letter-spacing:.08em;margin:0}header p{margin:12px auto;max-width:520px}
+.s{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;max-width:700px;margin:24px auto 0}.s div{background:#ffffff1f;border:1px solid #ffffff40;border-radius:14px;padding:12px}.s b{display:block;font-size:1.5rem}
+h2{margin-top:40px;border-bottom:3px solid #2563eb;padding-bottom:6px}footer{text-align:center;padding:24px;opacity:.7}
+.w{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--l);padding:7px;text-align:left}
+</style></head><body><nav><a href="#model">3D Model</a><a href="#sizes">Sizes</a><a href="#work">How it works</a><a href="#build">Components</a><a href="#plan">Plan</a><a href="#ask">Questions</a></nav>
+<header><h1>AERIS</h1><p>A four-fan air ambulance concept, designed to carry a medic to the patient when roads cannot.</p><p><b>Explore · Rescue · Protect</b></p>
+<div class="s"><div><b>4</b>drone-style fans</div><div><b>30 cm</b>model body length</div><div><b>5</b>team members</div><div><b>10</b>day build</div></div></header>
+<main>
+<h2 id="model">Explore the 3D model</h2>
+<div id="v"></div>
+<div class="b" id="modes"></div><div class="b" id="views"></div><div class="b" id="acts"></div>
+<div class="card" id="info" aria-live="polite">Drag to rotate, pinch or scroll to zoom, tap a part (or a name below) to learn about it.</div>
+<div class="b" id="parts"></div>
+<h2 id="sizes">Model sizes (planned)</h2><div class="w"><table id="sz"></table></div>
+<h2 id="work">How it works</h2><div class="card"><b>Real idea:</b> AERIS flies to the patient, lands or hovers, lifts them in through the floor hatch or rear, and the medic gives first aid on the way to hospital. Tilting the craft, by changing fan speeds, moves it forward, back and sideways.<br><br><b>Our model:</b> it does not fly. Switches spin the fans, light the LEDs and run the winch.</div>
+<h2 id="build">Electronics and materials</h2><div class="w"><table id="bom"></table></div>
+<h2 id="plan">10-day plan, 5 members</h2><div class="card">Days 1–2 design and buying · 3–5 body and interior · 6–7 fans, lights, winch · 8 paint and poster · 9 testing · 10 practice.<br>Roles: body, interior, electronics, winch and ladder, poster and presentation.</div>
+<h2 id="ask">Questions</h2><div id="faq"></div>
+</main><footer>AERIS · Science exhibition concept · Display model, not a flying aircraft</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=i=>document.getElementById(i),V=$('v');
+const rows=(el,a)=>$(el).innerHTML=a.map(r=>'<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td></tr>').join('');
+rows('sz',[['Body (L × W × H)','30 × 15 × 10 cm'],['Total with fans','about 42 × 30 × 15 cm'],['Propellers','6 cm diameter, 4'],['Floor hatch','5 × 5 cm'],['Stretcher','10 × 4 cm'],['Landing skids','2 cm high']]);
+rows('bom',[['Fan motors','4 small DC motors, 3–6 V, wired in parallel'],['Winch motor','1 geared DC motor, about 30 RPM'],['Power','2 holders of 4×AA; USB power bank for LEDs'],['Switches','2 on/off, 1 DPDT centre-off (up/stop/down)'],['Lights','5 V blue LED strip'],['Body','Foam board or thermocol, clear plastic sheet'],['Other','PVC pipe, propellers, wire, thread, reel, glue, tape, paint']]);
+$('faq').innerHTML=[['What does AERIS do?','It is a concept for carrying a medic to a patient and bringing the patient to hospital by air, especially where roads are blocked or flooded.'],['Why not a helicopter?','Today a helicopter is better: proven, longer range, more space. AERIS aims to support it on short trips with a smaller, quieter and possibly cheaper craft. These are goals, not proven results.'],['Can it treat every patient in the air?','No. It is for first aid and keeping a patient stable. Surgery and scans need a hospital.'],['What if a fan fails?','With only four fans this is a serious risk. A real craft would need backup motors (for example two per corner) and a parachute.'],['Does this model fly?','No. It is a display model that shows the design and working idea.'],['What limits a real one?','Battery weight, range, bad weather, obstacles, cost and flight permission.']].map(q=>'<details><summary>'+q[0]+'</summary>'+q[1]+'</details>').join('');
+const INFO={'Seats':'Blue ambulance-style seats with harnesses for the medic and a helper.','Rear ramp':'Lets the stretcher roll in from the back.','Body':'Streamlined shell, about 30 × 15 × 10 cm, made of foam board and curved card. Holds the cabin.','Canopy and windows':'Clear plastic sheet so visitors can see the patient cabin.','Fans':'Four 6 cm propellers on DC motors. They show how a real craft would lift and steer.','Arms':'PVC pipe arms holding each motor clear of the body.','Stretcher and patient':'Keeps the patient lying flat and secured.','Medic':'Gives first aid and watches the patient during the trip.','Monitor':'Shows heart rate and vital signs (a printed or LED screen on the model).','Oxygen':'Cylinders for breathing support (dummy on the model).','Medicine cabinet':'First-aid kit, IV fluids and defibrillator storage.','Winch and ladder':'Lowers through the floor hatch. A geared motor raises and lowers the rescue stretcher; the ladder is for people able to climb.','Landing skids':'Support the craft on the ground and protect the hatch.','Battery':'Under the floor to keep weight low.'};
+let pick=()=>{};
+function show(n){$('info').innerHTML='<b>'+n+'</b><br>'+INFO[n]}
+function btn(el,t,f){const b=document.createElement('button');b.textContent=t;b.onclick=()=>f(b);$(el).appendChild(b);return b}
+Object.keys(INFO).forEach(n=>btn('parts',n,()=>{show(n);pick(n)}));
+try{
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));V.appendChild(R.domElement);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(38,1,1,2000);
+S.add(new THREE.HemisphereLight(0xffffff,0x475569,.95));const dl=new THREE.DirectionalLight(0xffffff,.5);dl.position.set(40,80,60);S.add(dl);
+const all=[];
+function add(n,g,col,x,y,z,o={},p=S){const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:col,transparent:!!o.op,opacity:o.op||1,side:2}));m.position.set(x,y,z);const e=new THREE.LineSegments(new THREE.EdgesGeometry(g,25),new THREE.LineBasicMaterial({color:0x2563eb}));m.add(e);m.userData={col,n,e,op:o.op||1,shell:o.shell,cut:o.cut};p.add(m);all.push(m);return m}
+const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d),Y=(r,h)=>new THREE.CylinderGeometry(r,r,h,20),W=0xf1f5f9,K=0x1e293b,s={shell:1},c={shell:1,cut:1};
+// floor with a real hatch opening
+[[18,25,-13.5,0],[18,25,13.5,0],[9,8.5,0,-8.25],[9,8.5,0,8.25]].forEach(a=>add('Body',B(a[0],.8,a[1]),0x3b5f8a,a[2],0,a[3]));
+for(const z of[-8,-5,5,8])add('Body',B(43,.2,.6),0xcbd5e1,0,.55,z);
+// streamlined side walls with window openings
+const prof=[[-24,12],[-20,16],[2,17],[11,15],[19,10],[25,6],[27,3],[24,0]];
+function wall(z,o){const q=new THREE.Shape();q.moveTo(-24,0);prof.forEach(a=>q.lineTo(a[0],a[1]));q.lineTo(-24,0);
+[[-19,-9],[-6,4]].forEach(x=>{const k=new THREE.Path();k.moveTo(x[0],7);k.lineTo(x[1],7);k.lineTo(x[1],13);k.lineTo(x[0],13);k.lineTo(x[0],7);q.holes.push(k);add('Canopy and windows',B(x[1]-x[0],6,.3),0x1e3a5f,(x[0]+x[1])/2,10,z,{op:.45,shell:1,cut:o.cut})});
+add('Body',new THREE.ExtrudeGeometry(q,{depth:.6,bevelEnabled:false}),W,0,0,z-.3,o)}
+wall(-12.5,s);wall(12.5,c);
+for(let k=0;k<prof.length-1;k++){const a=prof[k],b=prof[k+1],g=k==3||k==4;const m=add(g?'Canopy and windows':'Body',B(Math.hypot(b[0]-a[0],b[1]-a[1]),.6,25.4),g?0x1e3a5f:W,(a[0]+b[0])/2,(a[1]+b[1])/2,0,g?{op:.5,shell:1,cut:1}:c);m.rotation.z=Math.atan2(b[1]-a[1],b[0]-a[0])}
+for(const z of[-12.95,12.95]){const o=z>0?c:s;add('Body',B(46,2.4,.3),0x0f172a,0,1.3,z,o);add('Body',B(44,.45,.35),0x22d3ee,0,2.9,z,o);add('Body',B(34,1.2,.35),0xdc2626,-5,5,z,o)}
+add('Body',B(6,2,.3),0xdc2626,9,10,13,c);add('Body',B(2,6,.3),0xdc2626,9,10,13,c);
+const rp=add('Rear ramp',B(12,.6,20),0x94a3b8,-27.8,-1.4,0);rp.rotation.z=.26;
+const fans=[];
+for(const i of[-1,1])for(const j of[-1,1]){const a=new THREE.Vector3(i*16,i>0?11:14,j*12.5),b=new THREE.Vector3(i*29,18,j*19),v=b.clone().sub(a);
+const m=add('Arms',Y(.9,v.length()),K,0,0,0);m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());
+add('Fans',Y(1.5,3.5),K,i*29,18,j*19);const f=add('Fans',B(10,.3,1.3),0x0f172a,i*29,20,j*19);fans.push({f,d:i*j});
+add('Fans',new THREE.CylinderGeometry(5.8,5.8,2.6,32,1,true),W,i*29,20,j*19);
+const t=add('Fans',new THREE.TorusGeometry(5.8,.4,8,32),0x22d3ee,i*29,21.3,j*19);t.rotation.x=Math.PI/2}
+// ambulance-style seats and overhead cabinets
+for(const [x,z] of[[-18,8],[6,8],[13,-3]]){add('Seats',B(1,3,1),K,x,1.8,z);add('Seats',B(5,1.4,5),0x1d4ed8,x,3.9,z);add('Seats',B(1.4,7,5),0x0f172a,x+2.4,7.8,z);add('Seats',B(.4,5,3.6),0x1d4ed8,x+1.6,7.8,z)}
+for(let x=-17;x<=1;x+=6)add('Medicine cabinet',B(5.6,2.8,3),0xf8fafc,x,14.3,-10.6);
+for(const x of[-15,-4])for(const z of[-6,-2]){add('Stretcher and patient',B(.5,2.4,.5),0x94a3b8,x,1.6,z)}
+add('Stretcher and patient',B(16,1.2,6),0x2563eb,-10,3,-4);add('Stretcher and patient',B(10,1.6,3.5),0xf97316,-9,4.4,-4);add('Stretcher and patient',new THREE.SphereGeometry(1.6,16,12),0xd6a077,-16,4.8,-4);
+add('Medic',B(4,3,4),K,-9,1.8,4);add('Medic',B(3,6,3),0x16a34a,-9,6,4);add('Medic',new THREE.SphereGeometry(1.7,16,12),0xd6a077,-9,10.8,4);
+add('Monitor',B(8,5,.8),0x020617,-6,10,-11.6);add('Monitor',B(6,.4,.2),0x4ade80,-6,10,-11.1);
+for(const x of[6,9])add('Oxygen',Y(1.2,10),0x16a34a,x,5.5,-10);
+add('Medicine cabinet',B(7,8,4),0xe2e8f0,17,4.5,-10);add('Battery',B(12,2,8),0xeab308,14,-1.5,0);
+for(const z of[-9,9]){add('Landing skids',B(36,.8,.8),K,0,-3,z);for(const x of[-14,14])add('Landing skids',B(.8,3,.8),K,x,-1.5,z)}
+const reel=add('Winch and ladder',Y(1.2,7),K,0,3,-6);reel.rotation.z=Math.PI/2;
+const lad=new THREE.Group();S.add(lad);
+for(const x of[-2.5,2.5])add('Winch and ladder',B(.3,20,.3),0x92400e,x,-10,2,{},lad);
+for(let y=-2;y>-20;y-=3)add('Winch and ladder',B(5,.3,.3),0x92400e,0,y,2,{},lad);
+add('Winch and ladder',B(8,.7,4),0xdc2626,0,-20,0,{},lad);lad.scale.y=.1;
+let colour=true,sel=null,yaw=.6,pit=.4,dist=130,spin=true,down=false,dims=false,mode='Solid';
+function setMode(m){mode=m;all.forEach(o=>{const u=o.userData,mt=o.material;const x=m=='X-ray'&&u.shell;mt.visible=m!='Border lines';u.e.visible=m!='Solid';o.visible=!(m=='Show interior'&&u.cut);mt.transparent=x||u.op<1;mt.opacity=x?.12:u.op;mt.depthWrite=!x;mt.needsUpdate=true;mt.color.setHex(colour?u.col:0xcbd5e1);if(sel&&u.n!=sel){mt.transparent=true;mt.opacity=.08;mt.depthWrite=false;u.e.visible=false}});
+[...$('modes').children].forEach(b=>b.classList.toggle('on',b.textContent==m))}
+['Full model','Show interior','X-ray','Border lines'].forEach(m=>btn('modes',m,()=>setMode(m)));
+[['3D',.6,.4],['Front',Math.PI/2,0],['Side',0,0],['Top',0,1.55],['Bottom',0,-1.55]].forEach(v=>btn('views',v[0],()=>{yaw=v[1];pit=v[2]}));
+btn('acts','Colour on/off',()=>{colour=!colour;setMode(mode)});
+pick=n=>{sel=n;setMode(mode)};
+btn('acts','Show all parts',()=>pick(null));
+btn('acts','Measurements',b=>{dims=!dims;b.classList.toggle('on',dims)});
+btn('acts','Fans on/off',()=>spin=!spin);
+btn('acts','Lower / raise ladder',()=>down=!down);
+btn('acts','Zoom +',()=>dist=Math.max(50,dist-18));btn('acts','Zoom −',()=>dist=Math.min(280,dist+18));
+const D=[['30 cm',[-24,-5,15],[27,-5,15]],['15 cm',[29,0,-12.5],[29,0,12.5]],['10 cm',[-26,0,13],[-26,17,13]],['42 cm span',[-35,24,-19],[35,24,-19]]].map(d=>{const a=new THREE.Vector3(...d[1]),b=new THREE.Vector3(...d[2]);const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([a,b]),new THREE.LineBasicMaterial({color:0xf97316,depthTest:false}));S.add(l);const t=document.createElement('div');t.className='d';t.textContent=d[0];V.appendChild(t);return{l,t,m:a.clone().add(b).multiplyScalar(.5)}});
+const P=new Map();let gap=0,moved=0,el=R.domElement;
+el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);P.set(e.pointerId,e);moved=0;gap=0};
+el.onpointermove=e=>{const o=P.get(e.pointerId);if(!o)return;const dx=e.clientX-o.clientX,dy=e.clientY-o.clientY;moved+=Math.abs(dx)+Math.abs(dy);P.set(e.pointerId,e);
+if(P.size>1){const[a,b]=[...P.values()],g=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(gap)dist=Math.min(280,Math.max(50,dist*gap/g));gap=g}else{yaw-=dx*.008;pit=Math.max(-1.55,Math.min(1.55,pit+dy*.008))}};
+el.onpointercancel=e=>P.delete(e.pointerId);
+el.onpointerup=e=>{P.delete(e.pointerId);if(moved<8){const r=el.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},C);
+const h=ray.intersectObjects(all).find(h=>h.object.visible&&!(mode=='X-ray'&&h.object.userData.shell));if(h)show(h.object.userData.n)}};
+el.addEventListener('wheel',e=>{e.preventDefault();dist=Math.min(280,Math.max(50,dist+e.deltaY*.1))},{passive:false});
+let w=0,h=0;setMode('Full model');
+(function loop(){requestAnimationFrame(loop);
+if(w!=V.clientWidth||h!=V.clientHeight){w=V.clientWidth;h=V.clientHeight;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix()}
+const d=dist*Math.max(1,1.1/C.aspect);C.position.set(d*Math.cos(pit)*Math.sin(yaw),6+d*Math.sin(pit),d*Math.cos(pit)*Math.cos(yaw));C.lookAt(0,6,0);
+if(spin)fans.forEach(o=>o.f.rotation.y+=.45*o.d);lad.scale.y+=((down?1:.1)-lad.scale.y)*.05;lad.visible=lad.scale.y>.12;
+C.updateMatrixWorld();D.forEach(o=>{o.l.visible=dims;const p=o.m.clone().project(C);o.t.style.display=dims?'':'none';o.t.style.left=(p.x+1)*w/2+'px';o.t.style.top=(1-p.y)*h/2+'px'});
+R.render(S,C)})();
+}catch(e){V.textContent='The 3D viewer could not load on this device. All the information is below.'}
+</script></body></html>
